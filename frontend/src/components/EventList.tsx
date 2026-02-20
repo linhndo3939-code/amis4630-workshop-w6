@@ -1,4 +1,5 @@
 import { Event } from "../data/events";
+import EventCard from './EventCard';
 
 interface EventListProps {
   events: Event[];
@@ -10,9 +11,17 @@ export function EventList({ events }: EventListProps) {
   }
 
   return (
-    <div className="event-list">
+    <div className="event-list" style={{ 
+      display: 'flex', 
+      flexWrap: 'wrap', 
+      justifyContent: 'center', 
+      gap: '20px' 
+    }}>
       {events.map((event) => (
-        <h2>{event.title}</h2>
+        /* The width: '40%' ensures two items fit on one row */
+        <div key={event.id} style={{ width: '40%', minWidth: '300px' }}>
+          <EventCard event={event} />
+        </div>
       ))}
     </div>
   );
